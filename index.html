@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>給老婆的聖誕禮物 三選一</title>
-<meta name="claude:search" content="A Christmas gift page where a wife picks one of three wrapped presents: a Dyson V8 cordless vacuum, AirPods Pro earbuds, or a Jo Malone Christmas fragrance set. Tap a box to peek inside, then confirm your choice for a confetti reveal. Warm pine green, cranberry and gold look with falling snow. Also known as a pick-one gift surprise or digital gift card.">
+<title>給老婆的聖誕禮物 九選一</title>
+<meta name="claude:search" content="A Christmas gift page where a wife picks one of nine wrapped boxes (two are joke thank-you-for-playing boxes): a Dyson V8 cordless vacuum, a SHARP 6L small-space dehumidifier, a Jo Malone Christmas fragrance set, a Casio LTP-E120D sparkling quartz watch, a Hermès silver chain necklace, a Lunio Gen 4 latex double mattress, or a blank box she fills in herself. The boxes are shuffled on every visit. Tap a box to peek inside, confirm the choice for a confetti reveal, then email it back. Warm pine green, cranberry and gold look with falling snow. Also known as a pick-one gift surprise or digital gift card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@ html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 0%,var(--pine-2),var(--pine) 70%);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
 main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:40px 20px 56px;text-align:center}
-h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,6vw,48px);line-height:1.25;margin:0 0 10px;letter-spacing:.04em}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,4.6vw,34px);line-height:1.25;margin:0 0 10px;letter-spacing:.04em}
 .lead{color:var(--muted);margin:0 auto 36px;max-width:30em}
 .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .gift{all:unset;cursor:pointer;display:block;padding:10px 6px 0;border-radius:16px;transition:transform .25s}
@@ -59,7 +59,9 @@ button.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:12p
 @keyframes fall{to{transform:translateY(110vh) translateX(var(--dx))}}
 .bit{position:fixed;z-index:5;pointer-events:none;width:10px;height:14px;animation:burst 1.6s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-@media (max-width:640px){.gifts{grid-template-columns:1fr;gap:34px}.box{max-width:180px}}
+.own{display:none;margin:0 0 20px;text-align:left}.own.on{display:block}.own label{display:block;font-size:14px;color:#5a4640;margin-bottom:4px}.own input,.own textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid #d9c9b3;border-radius:10px;background:#fff;color:#2a1b17;margin-bottom:10px}.own input:focus-visible,.own textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}.btn:disabled{opacity:.45;cursor:not-allowed}.mail{display:inline-block;text-decoration:none;padding:12px 26px;border-radius:999px;font-weight:500;cursor:pointer}.fine{font-size:14px;color:var(--muted);margin:16px auto 0;max-width:30em}
+.gift:last-child:nth-child(3n+1){grid-column:2}
+@media (max-width:640px){.gifts{grid-template-columns:repeat(2,1fr);gap:28px 14px}.box{max-width:140px}.tag{font-size:16px}.gift:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:50%}}
 @media (prefers-reduced-motion:reduce){.flake,.bit{display:none}.card{animation:none}.gift{transition:none}}
 </style>
 </head>
@@ -67,15 +69,16 @@ button.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:12p
 <div id="fx" aria-hidden="true"></div>
 <main>
   <section class="pick" id="pick">
-    <h1>老婆，聖誕快樂</h1>
-    <p class="lead">我準備了三份禮物，但你只能拆一份。點開看看，選你最想要的那一個。</p>
+    <h1>庭育豬，謝謝您今年的照顧與包容，為您準備的聖誕禮物、希望您會滿意</h1>
+    <p class="lead">我準備了七份禮物，但你只能拆一份。其中一盒是空白的，想要什麼可以自己寫。</p>
     <div class="gifts" id="gifts"></div>
   </section>
   <section class="done" id="done" aria-live="polite">
     <div class="icon" id="dIcon"></div>
     <h2 id="dTitle"></h2>
     <p id="dText"></p>
-    <button class="btn alt" id="again" type="button">重新選一次</button>
+    <div class="row"><a class="btn main mail" id="mail" href="mailto:jack770919@gmail.com" target="_blank" rel="noopener">用信箱傳給老公</a><button class="btn alt" id="copy" type="button">複製訊息</button><button class="btn alt" id="again" type="button">重新選一次</button></div>
+    <p class="fine">按「用信箱傳給老公」會開啟你的信箱並帶好內容，記得按下傳送。如果沒有跳出信箱，請按「複製訊息」再貼給他。</p>
   </section>
 </main>
 
@@ -84,6 +87,7 @@ button.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:12p
     <div class="icon" id="cIcon"></div>
     <h2 id="cName"></h2>
     <p id="cText"></p>
+    <div class="own" id="own"><label for="ownName">你想要的禮物</label><input id="ownName" maxlength="60" autocomplete="off" placeholder="寫下想要的禮物"><label for="ownNote">備註（可不填）</label><textarea id="ownNote" rows="2" maxlength="200" placeholder="顏色、型號、想去的地方……"></textarea></div>
     <div class="row">
       <button class="btn alt" id="back" type="button">再看看</button>
       <button class="btn main" id="take" type="button">就選這個</button>
@@ -94,14 +98,21 @@ button.btn{font:inherit;font-weight:500;border:0;border-radius:999px;padding:12p
 <script>
 const GIFTS=[
  {key:"dyson",label:"禮物 A",icon:"🧹",name:"Dyson V8 無線吸塵器",text:"無線輕巧，家裡一圈吸完不用再拖著線跑。家事變輕鬆，你就有更多時間做自己的事。",c:"#b3263a",r:"#e8be63"},
- {key:"airpods",label:"禮物 B",icon:"🎧",name:"AirPods Pro",text:"主動降噪，通勤、追劇、散步都能有自己的小世界。",c:"#2f6b4a",r:"#fbf6ee"},
- {key:"jo",label:"禮物 C",icon:"🕯️",name:"Jo Malone 聖誕香氛禮盒",text:"溫暖的香氣放進節日裡，回到家就像走進聖誕節。",c:"#c9a27a",r:"#b3263a"}
+ {key:"dehumidifier",label:"禮物 B",icon:"💧",name:"SHARP 夏普 6L 除濕機 DW-X6NT-W",text:"6L 日除濕量搭配 2.8L 水箱，適合約 6 坪的小空間，還有自動除菌離子和乾衣模式。",c:"#2f6b4a",r:"#fbf6ee"},
+ {key:"jo",label:"禮物 C",icon:"🕯️",name:"Jo Malone 聖誕香氛禮盒",text:"溫暖的香氣放進節日裡，回到家就像走進聖誕節。",c:"#c9a27a",r:"#b3263a"},
+ {key:"watch",label:"禮物 D",icon:"⌚",name:"CASIO 閃耀璀璨石英女錶 LTP-E120D",text:"錶盤帶著閃耀璀璨的質感，簡單優雅，上班或約會都適合。",c:"#7a1f3a",r:"#fbf6ee"},
+ {key:"necklace",label:"禮物 E",icon:"💎",name:"Hermès 錨鍊純銀項鍊",text:"經典的錨鍊設計，簡約好搭，每天都能戴。",c:"#e9dcc4",r:"#2f6b4a"},
+ {key:"own",label:"禮物 F",icon:"✍️",name:"自己填一個",text:"這盒是空的，你最想要什麼，就寫在下面。",c:"#fbf6ee",r:"#e8be63",custom:true},
+ {key:"mattress",label:"禮物 G",icon:"🛏️",name:"Lunio Gen 4 石墨烯乳膠床墊（標準雙人）",text:"100% 泰國天然乳膠搭配石墨烯導熱，九區支撐，兩人共享也能各自安睡。",c:"#2c4a6e",r:"#e8be63"},
+ {key:"thanks1",label:"禮物 H",icon:"🙏",name:"銘謝惠顧",text:"今年謝謝您的照顧，請明年再參與。",c:"#4a5560",r:"#cfd8cf",thanks:true},
+ {key:"thanks2",label:"禮物 I",icon:"🙇",name:"銘謝惠顧",text:"今年謝謝您的照顧，請明年再參與。",c:"#5a4a4f",r:"#e8be63",thanks:true}
 ];
 const $=id=>document.getElementById(id);
 const wrap=$("gifts"),dlg=$("dlg");
-let cur=null;
+let cur=null,chosen="",note="";
 
-GIFTS.forEach((g,i)=>{
+for(let k=GIFTS.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[GIFTS[k],GIFTS[j]]=[GIFTS[j],GIFTS[k]]}
+GIFTS.forEach((g,i)=>{g.label="禮物 "+"ABCDEFGHI"[i];
   const b=document.createElement("button");
   b.className="gift";b.type="button";
   b.setAttribute("aria-label","打開"+g.label);
@@ -113,6 +124,9 @@ GIFTS.forEach((g,i)=>{
 function openGift(i){
   cur=GIFTS[i];
   $("cIcon").textContent=cur.icon;$("cName").textContent=cur.name;$("cText").textContent=cur.text;
+  $("own").classList.toggle("on",!!cur.custom);
+  $("take").hidden=!!cur.thanks;$("back").textContent=cur.thanks?"再選一個":"再看看";
+  $("take").disabled=!!cur.custom&&!$("ownName").value.trim();
   dlg.showModal();
 }
 $("back").addEventListener("click",()=>dlg.close());
@@ -120,8 +134,11 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 $("take").addEventListener("click",()=>{
   dlg.close();
   $("dIcon").textContent=cur.icon;
-  $("dTitle").textContent="你選了：「"+cur.name+"」";
-  $("dText").textContent="好，這份就是你的了。聖誕快樂，我愛你。";
+  chosen=cur.custom?$("ownName").value.trim():cur.name;
+  note=cur.custom?$("ownNote").value.trim():"";
+  $("dTitle").textContent="你選了：「"+chosen+"」";
+  $("copy").textContent="複製訊息";setMail();
+  $("dText").textContent="好，這份就是你的了。聖誕快樂，我愛你。最後一步，把你的選擇傳給老公。";
   $("pick").classList.add("off");$("done").classList.add("on");
   window.scrollTo(0,0);confetti();
 });
@@ -129,6 +146,15 @@ $("again").addEventListener("click",()=>{
   $("done").classList.remove("on");$("pick").classList.remove("off");
 });
 
+function msg(){return "老公，聖誕快樂！我選的聖誕禮物是：「"+chosen+"」"+(note?"\n備註："+note:"");}
+function setMail(){
+  $("mail").href="mailto:jack770919@gmail.com?subject="+encodeURIComponent("我的聖誕禮物選擇：「"+chosen+"」")+"&body="+encodeURIComponent(msg());
+}
+$("ownName").addEventListener("input",()=>{$("take").disabled=!$("ownName").value.trim()});
+$("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(msg());$("copy").textContent="已複製，貼給老公吧"}
+  catch(e){$("copy").textContent="複製失敗，請截圖給老公"}
+});
 function confetti(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const cols=["#b3263a","#e8be63","#fbf6ee","#2f6b4a"];
